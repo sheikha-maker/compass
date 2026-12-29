@@ -18,11 +18,11 @@ export const metadata = pageMetadata({
  * no "TBD" placeholders.
  */
 const positions: { title: string; description: string; name?: string; email?: string }[] = [
-  { title: "President", description: "Coordinates the club's direction, meetings, and campus partnerships." },
-  { title: "Vice President", description: "Supports club programming and helps turn member ideas into events." },
-  { title: "Secretary", description: "Keeps meeting notes, announcements, and club communication organized." },
-  { title: "Treasurer", description: "Helps manage the club budget, purchases, and funding requests." },
-  { title: "Social Media Manager", description: "Shares meetings, opportunities, and club updates with the campus community." },
+  { title: "President", name: "Hassaan Naveed", description: "Coordinates the club's direction, meetings, and campus partnerships." },
+  { title: "Vice President", name: "Daniel Jones", description: "Supports club programming and helps turn member ideas into events." },
+  { title: "Secretary", name: "Alexia Ragab", description: "Keeps meeting notes, announcements, and club communication organized." },
+  { title: "Treasurer", name: "Reese Murphy", description: "Helps manage the club budget, purchases, and funding requests." },
+  { title: "Social Coordinator", name: "Mohamed Elkelany", description: "Plans club socials and helps members connect beyond meetings." },
 ]
 
 const anyNamed = positions.some((p) => p.name)

@@ -186,14 +186,6 @@ export async function getYearCompass(): Promise<NotionYearCompassItem[]> {
 
 const fallbackOpportunities: NotionOpportunity[] = [
   {
-    name: 'SOAR (Summer Opportunities for Advanced Research)',
-    category: 'Research',
-    description: "Moravian's Summer Opportunities for Advanced Research program, open to students across departments.",
-    howToApply: 'Contact the SOAR office directly for the current cycle\'s application.',
-    timeline: 'Applications typically open in early spring for a summer start.',
-    contact: 'Moravian SOAR Office',
-  },
-  {
     name: 'Faculty Research Positions',
     category: 'Research',
     description: 'Faculty across biology, chemistry, psychology, and other departments often take on student research assistants.',
@@ -201,31 +193,15 @@ const fallbackOpportunities: NotionOpportunity[] = [
     timeline: 'Varies by faculty member — many onboard students at the start of fall or spring semester.',
     contact: 'Contact your department directly',
   },
-  {
-    name: 'LVHN (Lehigh Valley Health Network)',
-    category: 'Clinical',
-    description: 'LVHN offers volunteer and shadowing opportunities close to campus.',
-    howToApply: "Apply through LVHN's volunteer services portal, followed by an orientation.",
-    timeline: 'Rolling admission for volunteers.',
-    contact: 'LVHN Volunteer Services',
-  },
-  {
-    name: "St. Luke's University Health Network — Observership",
-    category: 'Shadowing',
-    description: "St. Luke's offers physician observership opportunities across several specialties.",
-    howToApply: 'Submit a formal observership application, including a background check and health clearance.',
-    timeline: 'Processing can take several weeks — apply well before you want to start.',
-    contact: "St. Luke's Observership Coordinator",
-  },
-  {
-    name: 'Pre-Health Club Leadership',
-    category: 'Leadership',
-    description: "Moravian's Pre-Health Club offers leadership roles, event planning, and peer mentorship experience.",
-    howToApply: 'Attend meetings, then ask current officers about open positions.',
-    timeline: 'Officer elections typically happen in spring for the following academic year.',
-    contact: 'Current Pre-Health Club officers',
-  },
 ]
+
+/** Retired opportunities — kept off the board even if an older Notion row still exists. */
+const retiredOpportunityNames = new Set([
+  'SOAR (Summer Opportunities for Advanced Research)',
+  'LVHN (Lehigh Valley Health Network)',
+  "St. Luke's University Health Network — Observership",
+  'Pre-Health Club Leadership',
+])
 
 export async function getOpportunities(): Promise<NotionOpportunity[]> {
   if (!process.env.NOTION_API_KEY) return fallbackOpportunities
@@ -234,17 +210,19 @@ export async function getOpportunities(): Promise<NotionOpportunity[]> {
     const pages = await queryDatabase(DB.opportunities)
     if (pages.length === 0) return fallbackOpportunities
 
-    return pages.map(p => {
-      const props = p.properties
-      return {
-        name:        text(props['Name']),
-        category:    (select(props['Category']) || 'Research') as OpportunityCategory,
-        description: text(props['Description']),
-        howToApply:  text(props['How to Apply']),
-        timeline:    text(props['Typical Timeline']),
-        contact:     text(props['Contact or Link']),
-      }
-    })
+    return pages
+      .map(p => {
+        const props = p.properties
+        return {
+          name:        text(props['Name']),
+          category:    (select(props['Category']) || 'Research') as OpportunityCategory,
+          description: text(props['Description']),
+          howToApply:  text(props['How to Apply']),
+          timeline:    text(props['Typical Timeline']),
+          contact:     text(props['Contact or Link']),
+        }
+      })
+      .filter(opp => !retiredOpportunityNames.has(opp.name))
   } catch (err) {
     console.error('[notion] getOpportunities failed — using static fallback:', err)
     return fallbackOpportunities
