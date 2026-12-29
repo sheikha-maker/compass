@@ -6,7 +6,6 @@ import { AlertTriangle } from "lucide-react"
 import { McatSectionsOverview } from "./mcat/mcat-sections-overview"
 import { McatScoreScale } from "./mcat/mcat-score-scale"
 import { McatPhaseStepper, McatHonestTruths } from "./mcat/mcat-phase-stepper"
-import { McatTopicsAccordion } from "./mcat/mcat-topics-accordion"
 import { McatReadinessChecklist } from "./mcat/mcat-readiness-checklist"
 import { McatStudyPlanner } from "./mcat/mcat-study-planner"
 import { ApplicationTimelineVisual } from "./mcat/application-timeline-visual"
@@ -51,11 +50,6 @@ export function McatDeepDive() {
             Click each phase to see tasks, common mistakes, and suggested weekly hours.
           </p>
           <McatPhaseStepper />
-        </div>
-
-        <div id="mcat-topics">
-          <h3 className="mb-4 font-serif text-xl font-semibold text-foreground">High-yield by section</h3>
-          <McatTopicsAccordion />
         </div>
 
         <div id="mcat-readiness">

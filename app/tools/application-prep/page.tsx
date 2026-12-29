@@ -2,6 +2,7 @@ import { PageLayout } from "@/components/compass/page-layout"
 import { ApplicationTracker } from "../components/ApplicationTracker"
 import { SchoolList } from "../components/SchoolList"
 import { EssayInterviewPrep } from "../components/EssayInterviewPrep"
+import { LettersTracker } from "../components/LettersTracker"
 import { StorageWarning } from "@/components/compass/storage-warning"
 import { SiteFooter } from "@/components/compass/resources"
 import { pageMetadata } from "@/lib/seo"
@@ -19,6 +20,33 @@ const navItems = [
   { id: "application-tracker", label: "Application Tracker" },
   { id: "school-list", label: "School List" },
   { id: "essay-interview-prep", label: "Essays & Interviews" },
+  { id: "letters-hpac", label: "Letters & HPAC" },
+]
+
+const feeSnapshot = [
+  {
+    title: "Core fees",
+    details: [
+      "MCAT: $360 per attempt.",
+      "AMCAS (MD): $180 for one school, $48 each additional.",
+      "AACOMAS (DO): $198 for one program, $60 each additional.",
+    ],
+  },
+  {
+    title: "Example: 20 MD schools",
+    details: [
+      "MCAT $360 + AMCAS $1,092 = $1,452.",
+      "Secondaries at about $100 each add about $2,000, for roughly $3,450 before prep materials and interviews.",
+      "Virtual interviews cost little; in-person travel can add hundreds per visit.",
+    ],
+  },
+  {
+    title: "Fee Assistance Program",
+    details: [
+      "Apply before registering for the MCAT or submitting: benefits are not retroactive.",
+      "If approved: MCAT $145 and AMCAS fees waived for up to 20 schools.",
+    ],
+  },
 ]
 
 export default function ApplicationPrepPage() {
@@ -39,6 +67,32 @@ export default function ApplicationPrepPage() {
             <div className="rounded-xl bg-muted/50 p-4"><p className="font-semibold text-foreground">Travel and time</p><p className="mt-1 text-sm text-muted-foreground">Interviews may add transportation, lodging, meals, and time away from work or class.</p></div>
           </div>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">If cost is a barrier, check the <a className="font-medium text-primary underline underline-offset-4" href="https://students-residents.aamc.org/applying-medical-school/applying-medical-school-fee-assistance-program" target="_blank" rel="noreferrer">AAMC Fee Assistance Program</a> early. Recheck every amount before submitting an application.</p>
+          <div className="mt-6 border-t border-border pt-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-serif text-xl font-semibold text-foreground">2027 fee snapshot</h3>
+              <p className="text-xs text-muted-foreground">Secondaries and travel are estimates.</p>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {feeSnapshot.map((item) => (
+                <div key={item.title} className="rounded-xl border border-border bg-background/60 p-4">
+                  <p className="font-semibold text-foreground">{item.title}</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {item.details.map((detail) => (
+                      <li key={detail} className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Fee amounts change from year to year. Confirm on the{" "}
+              <a className="font-medium text-primary underline underline-offset-4" href="https://students-residents.aamc.org/financial-aid-resources/cost-applying-medical-school" target="_blank" rel="noreferrer">AAMC cost of applying page</a>{" "}
+              before you budget.
+            </p>
+          </div>
         </div>
       </section>
       <ApplicationTracker />
@@ -59,6 +113,7 @@ export default function ApplicationPrepPage() {
           </div>
         </div>
       </section>
+      <LettersTracker />
       <SiteFooter />
     </PageLayout>
   )

@@ -160,7 +160,7 @@ export async function getYearCompass(): Promise<NotionYearCompassItem[]> {
 
   try {
     const pages = await queryDatabase(DB.yearCompass)
-    return pages.map(p => {
+    const items = pages.map(p => {
       const props = p.properties
       const summerHeading = text(props['Summer Heading'])
       const summerItems   = lines(text(props['Summer Items']))
@@ -171,6 +171,10 @@ export async function getYearCompass(): Promise<NotionYearCompassItem[]> {
         avoid:  text(props['Avoid']),
         ...(summerHeading ? { summer: { heading: summerHeading, items: summerItems } } : {}),
       } satisfies YearCompassItem
+    })
+    return items.map((item, index) => {
+      const fallback = fallbackYearCompass.find(year => year.year === item.year) ?? fallbackYearCompass[index]
+      return fallback?.setbacks ? { ...item, setbacks: fallback.setbacks } : item
     })
   } catch (err) {
     console.error('[notion] getYearCompass failed — using static fallback:', err)
