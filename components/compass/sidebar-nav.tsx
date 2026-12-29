@@ -4,7 +4,7 @@ import { useState } from "react"
 import {
   Compass, Menu, X, Home, Brain, Map, BookOpen,
   ClipboardList, FileText, HeartPulse,
-  Library, Info, Activity, Users
+  Library, Info, Activity, Users, Landmark
 } from "lucide-react"
 import Link from "next/link"
 import dynamic from "next/dynamic"
@@ -28,6 +28,7 @@ const sectionLinks = [
   { href: "/tools/application-prep", label: "Application Prep",    group: "Plan",      icon: FileText     },
   { href: "/tools/hours",            label: "Hours Tracker",       group: "Plan",      icon: ClipboardList},
   { href: "/pre-health-club",        label: "Pre-Health Club",      group: "Campus Community", icon: Users    },
+  { href: "/alpha-epsilon-delta",    label: "Alpha Epsilon Delta",  group: "Campus Community", icon: Landmark },
   { href: "/tools/wellness",         label: "Wellness",             group: "Wellbeing", icon: HeartPulse  },
   { href: "/burnout-check",          label: "Burnout Check",       group: "Wellbeing", icon: Activity     },
   { href: "/about",                  label: "About this guide",    group: "About",     icon: Info         },
