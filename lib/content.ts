@@ -25,6 +25,12 @@ export type GapYearCallout = {
   framingTip: string
 }
 
+export type SetbacksCallout = {
+  heading: string
+  intro: string
+  cards: { title: string; details: string[] }[]
+}
+
 export type YearCompassItem = {
   year: string
   theme: string
@@ -34,6 +40,7 @@ export type YearCompassItem = {
   advisorTopics?: string[]
   reflections?: string[]
   gapYearCallout?: GapYearCallout
+  setbacks?: SetbacksCallout
   summer?: {
     heading: string
     items: string[]
@@ -355,6 +362,32 @@ export const yearCompass = [
         "Working in public health, healthcare policy, or a health-adjacent field",
       ],
       framingTip: "In your application, frame the gap year as a deliberate choice, not a fallback. 'I wanted one more year of clinical depth before committing to four years of medical school' is a strong answer. 'I wasn't ready' without more context is not.",
+    },
+    setbacks: {
+      heading: "Reapplicants & Setbacks",
+      intro: "A setback is information, not a verdict. Rest first, then plan.",
+      cards: [
+        {
+          title: "Low MCAT score",
+          details: [
+            "Find the cause (content, timing, practice volume or burnout) before booking a retake.",
+            "Retake when full-length practice scores have clearly improved.",
+          ],
+        },
+        {
+          title: "Rough science GPA",
+          details: [
+            "An upward trend matters. Ask your advisor about retakes, extra upper-level science or a post-bacc.",
+          ],
+        },
+        {
+          title: "No acceptance",
+          details: [
+            "Ask schools that offer feedback, and review your list, timing and writing with your advisor.",
+            "Reapply when something meaningful has changed, even if that means skipping a cycle.",
+          ],
+        },
+      ],
     },
     experiences: [
       "Maintain clinical and service commitments throughout the application cycle",

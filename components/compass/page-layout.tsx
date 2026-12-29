@@ -5,10 +5,15 @@ import { Compass, Menu, X, ArrowLeft, ClipboardList, FileText, HeartPulse, Libra
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
-import { AuthButton } from "@/components/compass/auth-button"
 import { ThemePicker } from "@/components/compass/theme-picker"
 import { ContinuePrompt, GlobalCommandMenu } from "@/components/compass/site-utilities"
+
+const AuthButton = dynamic(
+  () => import("@/components/compass/auth-button").then((mod) => mod.AuthButton),
+  { ssr: false, loading: () => <div className="h-9 w-full animate-pulse rounded-md bg-sidebar-accent/30" /> },
+)
 
 const TOOL_LINKS = [
   { href: "/tools/plan-check",       label: "Plan & Check",      icon: ClipboardList },

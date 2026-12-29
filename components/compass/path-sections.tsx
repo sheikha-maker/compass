@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { CheckCircle2, AlertTriangle, Users, BookOpen, Star, Calendar, Sun } from "lucide-react"
+import { CheckCircle2, AlertTriangle, Users, BookOpen, Star, Calendar, Sun, RotateCcw } from "lucide-react"
 import { experienceTools, yearCompass as fallbackYearCompass, courseGuides as fallbackCourseGuides, mentorshipPoints, mentorshipCaseStudies, lastReviewed } from "@/lib/content"
 import type { NotionYearCompassItem, NotionCourseGuide } from "@/lib/notion"
 import { changelog, formatChangeDate, isRecent } from "@/lib/updates"
@@ -285,6 +285,31 @@ export function YearCompass({ items: yearCompass = fallbackYearCompass }: { item
             <p className="mt-4 border-t border-timeline-4/20 pt-3 text-sm italic text-muted-foreground">
               {current.gapYearCallout.framingTip}
             </p>
+          </div>
+        )}
+
+        {current.setbacks && (
+          <div className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5">
+            <div className="mb-1 flex items-center gap-2">
+              <RotateCcw className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <p className="font-semibold text-foreground">{current.setbacks.heading}</p>
+            </div>
+            <p className="text-sm leading-relaxed text-muted-foreground">{current.setbacks.intro}</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {current.setbacks.cards.map((card) => (
+                <div key={card.title} className="rounded-lg border border-border bg-card p-4">
+                  <p className="text-sm font-semibold text-foreground">{card.title}</p>
+                  <ul className="mt-2 space-y-2">
+                    {card.details.map((detail) => (
+                      <li key={detail} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
+                        {detail}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

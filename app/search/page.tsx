@@ -17,6 +17,7 @@ const entries = [
   ["Resources", "Curated Moravian, MCAT, clinical, application, and wellbeing links.", "/tools/resources"],
   ["Burnout Check", "A private reflection tool for noticing burnout signals.", "/burnout-check"],
   ["Pre-Health Club", "Templates for the Pre-Health Club executive board.", "/pre-health-club"],
+  ["Alpha Epsilon Delta", "Moravian's emerging pre-health honor society chapter.", "/alpha-epsilon-delta"],
 ] as const
 
 export default function SearchPage() {

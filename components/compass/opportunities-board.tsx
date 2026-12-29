@@ -9,6 +9,12 @@ import { Section } from "./section"
 import type { NotionOpportunity, OpportunityCategory } from "@/lib/notion"
 import { cn } from "@/lib/utils"
 import { EmptyState } from "./site-utilities"
+import {
+  localOpportunityGroups,
+  compiledNote,
+  type LocalOpportunityCard,
+  type LocalOpportunityGroup,
+} from "@/lib/moravian-opportunities"
 
 const CATEGORY_META: Record<OpportunityCategory, { icon: typeof FlaskConical; color: string }> = {
   Research:   { icon: FlaskConical, color: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
@@ -71,6 +77,54 @@ function OpportunityCard({ opp }: { opp: NotionOpportunity }) {
   )
 }
 
+function LocalGuideCard({
+  card,
+  category,
+}: {
+  card: LocalOpportunityCard
+  category: LocalOpportunityGroup["category"]
+}) {
+  const meta = CATEGORY_META[category]
+  const Icon = meta.icon
+
+  return (
+    <div className="rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-sm">
+      <div className="flex items-start gap-3">
+        <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg", meta.color)}>
+          <Icon className="h-4 w-4" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-medium text-foreground">{card.name}</p>
+            <span className="rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+              Local guide
+            </span>
+          </div>
+          <ul className="mt-2 space-y-1.5">
+            {card.details.map((detail) => (
+              <li key={detail} className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+          {card.link && (
+            <a
+              href={card.link}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            >
+              Learn more
+              <ExternalLink className="h-3 w-3" aria-hidden />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function OpportunitiesBoard({
   opportunities,
   updatedAt,
@@ -82,11 +136,15 @@ export function OpportunitiesBoard({
 }) {
   const [activeCategory, setActiveCategory] = useState<OpportunityCategory | "all">("all")
 
-  const visible = activeCategory === "all"
-    ? opportunities
-    : opportunities.filter(o => o.category === activeCategory)
+  const present = CATEGORY_ORDER.filter(
+    (category) =>
+      opportunities.some((opp) => opp.category === category) ||
+      localOpportunityGroups.some((group) => group.category === category),
+  )
 
-  const present = CATEGORY_ORDER.filter(c => opportunities.some(o => o.category === c))
+  const visibleCategories = activeCategory === "all"
+    ? present
+    : present.filter((category) => category === activeCategory)
 
   return (
     <Section
@@ -109,43 +167,97 @@ export function OpportunitiesBoard({
         </div>
       </div>
 
-      {/* Category filter pills */}
-      <div className="mb-5 flex flex-wrap gap-2">
-        <button
-          onClick={() => setActiveCategory("all")}
-          className={cn(
-            "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-            activeCategory === "all"
-              ? "border-primary bg-primary/10 text-primary"
-              : "border-border bg-card text-muted-foreground hover:border-primary/40"
-          )}
-        >
-          All
-        </button>
-        {present.map(cat => (
-          <button
-            key={cat}
-            onClick={() => setActiveCategory(cat)}
-            className={cn(
-              "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-              activeCategory === cat
-                ? "border-primary bg-primary/10 text-primary"
-                : "border-border bg-card text-muted-foreground hover:border-primary/40"
-            )}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {visible.length === 0 ? (
-  <EmptyState title="Nothing here yet" description="There are no opportunities in this category right now. Try another category or check back after the next update." />
+      {present.length === 0 ? (
+        <EmptyState title="Nothing here yet" description="There are no opportunities in this category right now. Try another category or check back after the next update." />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {visible.map(opp => (
-            <OpportunityCard key={opp.name} opp={opp} />
-          ))}
-        </div>
+        <>
+          {/* Category filter pills */}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setActiveCategory("all")}
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                  activeCategory === "all"
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border bg-card text-muted-foreground hover:border-primary/40"
+                )}
+              >
+                All
+              </button>
+              {present.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                    activeCategory === cat
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border bg-card text-muted-foreground hover:border-primary/40"
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">Scroll inside the board to browse</p>
+          </div>
+
+          <div
+            role="region"
+            aria-label="Moravian opportunities board"
+            tabIndex={0}
+            className="max-h-[34rem] overflow-y-auto rounded-2xl border border-border bg-muted/20 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:p-4"
+          >
+            <div className="space-y-8">
+              {visibleCategories.map((category) => {
+                const meta = CATEGORY_META[category]
+                const Icon = meta.icon
+                const notionOpps = opportunities.filter((opp) => opp.category === category)
+                const localGroups = localOpportunityGroups.filter((group) => group.category === category)
+                const localCards = localGroups.flatMap((group) => group.cards)
+                const total = notionOpps.length + localCards.length
+
+                return (
+                  <section key={category} aria-label={category}>
+                    <div className="mb-3 flex items-center gap-2">
+                      <span className={cn("flex h-7 w-7 items-center justify-center rounded-md", meta.color)}>
+                        <Icon className="h-3.5 w-3.5" aria-hidden />
+                      </span>
+                      <h3 className="font-serif text-lg font-semibold text-foreground">{category}</h3>
+                      <span className="text-xs text-muted-foreground">{total} options</span>
+                    </div>
+
+                    {localGroups.map((group) =>
+                      group.note ? (
+                        <p key={`${group.id}-note`} className="mb-3 text-xs text-muted-foreground">
+                          {group.note}
+                        </p>
+                      ) : null,
+                    )}
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {notionOpps.map((opp) => (
+                        <OpportunityCard key={opp.name} opp={opp} />
+                      ))}
+                      {localGroups.flatMap((group) =>
+                        group.cards.map((card) => (
+                          <LocalGuideCard
+                            key={`${group.id}-${card.name}`}
+                            card={card}
+                            category={group.category}
+                          />
+                        )),
+                      )}
+                    </div>
+                  </section>
+                )
+              })}
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs text-muted-foreground">{compiledNote}</p>
+        </>
       )}
 
       <p className="mt-5 text-xs text-muted-foreground">

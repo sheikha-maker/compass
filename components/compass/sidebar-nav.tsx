@@ -24,7 +24,6 @@ const sectionLinks = [
   { href: "/mindset",                label: "Mindset",             group: "Sections",  icon: Brain        },
   { href: "/your-path",              label: "Building Your Path",  group: "Sections",  icon: Map          },
   { href: "/milestones",             label: "The Big Milestones",  group: "Sections",  icon: BookOpen     },
-  { href: "/moravian",               label: "Moravian Guide",      group: "Sections",  icon: BookOpen     },
   { href: "/tools/plan-check",       label: "Plan & Check",        group: "Plan",      icon: ClipboardList},
   { href: "/tools/application-prep", label: "Application Prep",    group: "Plan",      icon: FileText     },
   { href: "/tools/hours",            label: "Hours Tracker",       group: "Plan",      icon: ClipboardList},
