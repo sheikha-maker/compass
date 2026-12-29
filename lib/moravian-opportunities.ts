@@ -149,14 +149,6 @@ export const localOpportunityGroups: LocalOpportunityGroup[] = [
         "https://www.moravian.edu/health-professions/pre-health-club",
       ),
       c(
-        "MEDLIFE",
-        [
-          "Member 1–3 hrs/week; board 3–5.",
-          "Join each semester; spring and rolling elections. @moravianmedlife.",
-        ],
-        "https://www.instagram.com/moravianmedlife/",
-      ),
-      c(
         "Brain Club",
         ["Member 1–2 hrs/week; board 3–5.", "Join at club fairs; contact Dr. Fox."],
         "https://www.moravian.edu/neuroscience/student-groups",
@@ -191,10 +183,6 @@ export const localOpportunityGroups: LocalOpportunityGroup[] = [
       c("America Reads", [
         "4–10 hrs/week. Requires Federal Work-Study and school clearances.",
         "Hiring in August/September and January, via Handshake.",
-      ]),
-      c("Community Engagement Fellowships", [
-        "Mentors: late August week. Fellowships: 5–10 hrs/week.",
-        "Recruiting March–April; Handshake or HUB 220.",
       ]),
     ],
   },
