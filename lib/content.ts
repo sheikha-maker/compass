@@ -327,7 +327,8 @@ export const yearCompass = [
         "Draft your personal statement. A rough first draft is infinitely better than a blank page in August.",
         "Finalize your school list with your advisor before AMCAS opens.",
         "Secure any remaining letter of recommendation writers before they get busy in the fall.",
-        "If applying this cycle, be ready — AMCAS opens in May and the earliest submitters have a real advantage.",
+        "If applying this cycle, submit your primary as early as possible — AMCAS opens in May and timing matters more than most students realize.",
+        "Complete secondary applications within two weeks of receiving them. Speed signals genuine interest.",
       ],
     },
   },
@@ -345,7 +346,7 @@ export const yearCompass = [
     avoid: "Don't apply before you're ready just because of the calendar. A gap year is not a setback.",
     gapYearCallout: {
       heading: "If you're considering a gap year",
-      body: "Roughly 40–45% of medical school matriculants take at least one gap year, so you'd be in very good company. The question isn't whether a gap year is acceptable — it is — but whether you'd use the time intentionally. A gap year spent drifting looks different on an application than one spent doing something meaningful.",
+      body: "About 73% of entering MD students take at least one gap year (AAMC, 2025), so you'd be in very good company. The question isn't whether a gap year is acceptable — it is — but whether you'd use the time intentionally. A gap year spent drifting looks different on an application than one spent doing something meaningful.",
       activities: [
         "Clinical work with more responsibility — EMT, CNA, medical assisting",
         "Research, especially if you want to strengthen a thin research record",
@@ -373,10 +374,9 @@ export const yearCompass = [
       "Regardless of how this cycle goes, what am I proud of from these four years?",
     ],
     summer: {
-      heading: "What to do this summer",
+      heading: "The summer after senior year (gap year)",
       items: [
-        "Submit your primary application as early as possible — AMCAS opens in May, and timing matters more than most students realize.",
-        "Complete secondary applications within two weeks of receiving them. Speed signals genuine interest.",
+        "Taking a gap year and applying this cycle? Submit your primary as early as possible after AMCAS opens in May, and return secondaries within two weeks.",
         "Don't let the cycle consume everything. Keep up with commitments; schools check in on your activities.",
         "If you're taking a gap year, this is the moment to lock in what you'll be doing — not figure it out later.",
       ],
@@ -394,7 +394,7 @@ export const courseGuides = [
     moravianTips: [
       "The ALEKS placement can save you time, take it seriously.",
       "Form study groups early; the chem tutoring center is underutilized.",
-      "Dr. office hours are gold, bring specific questions, not 'I don't get it.'"
+      "Professor office hours are gold, bring specific questions, not 'I don't get it.'"
     ]
   },
   {
@@ -855,10 +855,10 @@ export const sources: SourceCategory[] = [
     category: "Gap Years",
     sources: [
       {
-        title: "AAMC 2024 Matriculating Student Questionnaire — Time Between Undergraduate and Medical School",
+        title: "AAMC 2025 Matriculating Student Questionnaire — Time Between Undergraduate and Medical School",
         author: "AAMC",
         url: "https://www.aamc.org/data-reports/students-residents/interactive-data/matriculating-student-questionnaire-msq",
-        note: "Source for the ~40–45% gap year matriculant statistic.",
+        note: "Source for the ~73% gap year matriculant statistic.",
       },
     ],
   },
